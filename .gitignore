@@ -1,0 +1,39 @@
+# Secrets & environnement local
+.env
+.env.*
+!.env.example
+
+# Profil personnel local (identité, matériel hôte, préférences)
+rules/USER.md
+
+# États locaux & mémoires personnelles des skills
+**/data/memoire_dette.json
+**/data/memoire_veille.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.venv-wsl/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Fichiers temporaires & OS
+*.part
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Artefacts LaTeX compilés (si test local des templates)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc

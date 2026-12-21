@@ -1,0 +1,40 @@
+{
+  "guard-securite": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-sync python hooks/pre_command_guard.py",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-sync python hooks/pre_edit_guard.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "linter-automatique": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-sync python hooks/post_edit_linter.py",
+            "timeout": 25
+          }
+        ]
+      }
+    ]
+  }
+}

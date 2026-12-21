@@ -1,0 +1,30 @@
+---
+trigger: always_on
+---
+
+# Profil Utilisateur & Matériel Hôte (Modèle)
+
+> Copier ce fichier en `rules/USER.md` (gitignoré et chargé automatiquement par Google Antigravity)
+> puis remplacer les champs entre chevrons par vos informations locales.
+
+## 1. Identité & Contexte
+
+- **Utilisateur principal** : `<Prénom Nom>` (`<pseudo>`), `<rôle / formation / domaine>`.
+- **Niveau d'expertise** : `<ex. maîtrise avancée en échecs et ML — adapter le niveau technique sans vulgarisation naïve>`.
+- **Collaborateurs** : `<noms ou rôles éventuels>`.
+- **Objectifs / valorisation** : `<ex. soutenance, publication, démonstrateur>`.
+
+## 2. Habitudes de Travail
+
+- **Préférences d'édition** : `<ex. relecture systématique sur disque avant édition, workflow en 2 temps>`.
+- **Mode de saisie & sessions** : `<ex. dictée vocale, sessions parallèles>`.
+- **Runs autonomes / nocturnes** : `<ex. plage horaire habituelle>`.
+
+## 3. Environnement & Matériel Hôte
+
+- **OS & Shell** : `<ex. Windows + PowerShell | Linux + bash | macOS + zsh>`.
+- **Machine** : `<CPU, nombre de cœurs, cache L3>`, `<RAM totale / utile>`, `<GPU et VRAM>`.
+- **Plafond RAM** : `<budget RAM max pour les scripts, ex. 8–12 Go>`.
+- **Threads CPU recommandés** : `<ex. 8–12 threads>`.
+- **Encodeur Rust (`tools/rust_binary_encoder/`)** : `<--chunk-mb et --threads adaptés à votre RAM/L3>`.
+- **Chemin local DVC / Drive** : `<ex. New-Item -ItemType Junction -Path "drive" -Target "<CHEMIN_LOCAL_DRIVE>\NimzoLM">`.
