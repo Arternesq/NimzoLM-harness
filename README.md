@@ -44,4 +44,4 @@ Les constantes des hooks/skills et `rules/AGENTS.md` sont calibrés pour NimzoLM
 
 ## Licences
 
-Travaux originaux sous licence **MIT** ([`LICENSE`](LICENSE)). Notices et licences des composants tiers dans [`LICENSE-THIRD-PARTY.md`](LICENSE-THIRD-PARTY.md).
+Travaux originaux sous licence *source-available* **MITNC-1.0** (*MIT + NO CLAUDE License*, `LicenseRef-MITNC-1.0`, [`LICENSE`](LICENSE)). Notices et licences des composants tiers dans [`LICENSE-THIRD-PARTY.md`](LICENSE-THIRD-PARTY.md).

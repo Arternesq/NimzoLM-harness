@@ -21,7 +21,7 @@ NOMS_ENV_AUTORISES: Final[frozenset[str]] = frozenset({".env.example"})
 CHEMINS_RELATIFS_PROTEGES: Final[dict[tuple[str, ...], str]] = {
     (".dvc", "config.local"): "Fichier de credentials DVC local (.dvc/config.local) protégé contre toute modification.",
     ("license",): "Fichier LICENSE (GPL-3.0-or-later) protégé contre toute modification.",
-    (".agents", "license"): "Fichier .agents/LICENSE (MIT) protégé contre toute modification.",
+    (".agents", "license"): "Fichier .agents/LICENSE (MITNC-1.0) protégé contre toute modification.",
 }
 CHEMINS_RELATIFS_CONFIRMATION: Final[dict[tuple[str, ...], str]] = {
     ("src", "nimzolm", "model", "tokenizer.py"): (
