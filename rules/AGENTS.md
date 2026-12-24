@@ -70,15 +70,13 @@ trigger: always_on
   - Progression & invites : `parcourir()`, `creer_barre()`, `creer_barre_octets()`, `demander_choix()`, `demander_texte()`, `demander_confirmation()`, `demander_entier()`.
   - `THEMES_LOG` : `erreur_critique`, `erreur`, `succes_majeur`, `succes`, `progression`, `agent`, `sauvegarde`, `tri`, `reseau`, `dossier`, `passage`, `video&audio`, `coupe`, `info`.
   - **Journal persistant (`drive/results/log.txt`)** : cumulatif sans balises Rich, thread-safe et résilient E/S ; pilotable via `configurer_journal_fichier()` et `desactiver_journal_fichier()`.
-- **Formatage & Structure** :
-  - `ruff format` avec `line-length = 120` (`pyproject.toml`) ; signatures/appels sur 1 ligne si < 120 car.
-  - Docstring unique en en-tête de fichier ; numérotation hiérarchique continue sans saut (`###### 0 --- AVANT EXÉCUTION --- ######`, `###### 1 --- CONFIGURATION PRÉ-LANCEMENT --- ######`, `### 1.1`, `# 1.1.1`) ; commentaires `# Check : <condition>` et du *pourquoi* (préserver l'existant).
+- **Structure** : Docstring unique en en-tête de fichier ; numérotation hiérarchique continue sans saut (`###### 0 --- AVANT EXÉCUTION --- ######`, `###### 1 --- CONFIGURATION PRÉ-LANCEMENT --- ######`, `### 1.1`, `# 1.1.1`) ; commentaires `# Check : <condition>` et du *pourquoi* (préserver l'existant).
 
 ### 3.2. Robustesse, Typage & Multiprocessing
 
-- **Typage** : Python 3.13+, `from __future__ import annotations`, type narrowing explicite (`isinstance(nom, (str, os.PathLike))` sur `memmap`) pour `ty`.
+- **Typage** : Python 3.13+, type narrowing explicite (`isinstance(nom, (str, os.PathLike))` sur `memmap`) pour `ty`.
 - **Testabilité & Validation** : Isoler l'exécution dans `if __name__ == "__main__":` ; `pydantic.BaseModel` / `BaseSettings` avec `model_config = {"frozen": True}` et `Field(...)`.
-- **Exceptions** : Interdiction de `except Exception:` (Ruff `BLE001`) -> tuples explicites (`except (OSError, ValueError) as e:`) ; `except BaseException:` réservé au nettoyage avant `raise`.
+- **Exceptions** : `except BaseException:` réservé au nettoyage avant `raise`.
 - **Écritures atomiques** : `.part` -> `flush()` + `os.fsync(f.fileno())` -> `os.chmod(cible, stat.S_IWRITE)` si la cible existe (hardlink DVC) -> `.replace()`.
 - **Multiprocessing Windows (`spawn`)** : Passer les objets partagés (`Synchronized`, `Lock`) via `initializer`/`initargs` de `Pool` ; fermer les sous-processus (Stockfish UCI) via `atexit.register(...)`.
 
@@ -113,8 +111,8 @@ trigger: always_on
 
 ### 4.1. Secrets & Licences
 
-- **Zéro secret Git** : Jamais de `.env`, `.dvc/config.local`, clés API / OAuth (`GOCSPX-...`, `ntn_...`, `wandb_...`, `hf_...`) ; placeholders dans la doc.
-- Licence dépôt : `GPL-3.0-or-later` (`python-chess`, `Stockfish`) — ne jamais modifier `LICENSE`. Privilégier des dépendances permissives (MIT, Apache 2.0, BSD) pour garder l'inférence locale/WebGPU détachable de la GPL ; pour toute génération de données synthétiques réutilisables en commercial, utiliser des modèles open-weights MIT/Apache 2.0 (éviter la distillation d'APIs propriétaires).
+- **Zéro secret Git** : Jamais de clés API / OAuth (`GOCSPX-...`, `ntn_...`, `wandb_...`, `hf_...`) dans le code ou la doc (placeholders).
+- Licence dépôt : `GPL-3.0-or-later` (`python-chess`, `Stockfish`). Privilégier des dépendances permissives (MIT, Apache 2.0, BSD) pour garder l'inférence locale/WebGPU détachable de la GPL ; pour toute génération de données synthétiques réutilisables en commercial, utiliser des modèles open-weights MIT/Apache 2.0 (éviter la distillation d'APIs propriétaires).
 
 ### 4.2. DVC (`drive/` ~140 Go)
 
@@ -138,7 +136,7 @@ uv run --no-sync python .agents/skills/verification-commit/scripts/check_quality
 - **Tests sous Antigravity (Sandbox Windows)** : Toujours passer `--no-sync` (`uv run --no-sync pytest ...`) en sandbox pour éviter la résolution PyPI sur `setuptools`, et isoler les tests HTTP : `uv run --no-sync pytest --ignore=src/tests/test_server.py`. Lancer uniquement `src/tests/test_server.py` hors sandbox (`BypassSandbox: true` requis car `TestClient` -> `ProactorEventLoop` -> `socket.socketpair()` sur `127.0.0.1`, bloqué avec `WinError 10013` / timeout 40 s).
 - **CodeRabbit (`.coderabbit.yaml`, profil `chill`, `fr-FR`, gitignoré)** : Hors hooks/CI ; proposé uniquement si diff Git total > **300 lignes** (ou sur demande) via `code-reviewer` (`coderabbit review --agent`) ou `/coderabbit:review`. Requiert `BypassSandbox: true` sous Windows ; vérifier l'absence de secrets/données avant `--include-untracked`.
 
-### 4.5. Audit Sécurité (`uv run task audit`, remplace Dependabot)
+### 4.5. Audit Sécurité (`uv run task audit`)
 
 - Centralisé dans `src/nimzolm/utils/audit_dependances.py` (local, `.github/workflows/security-audit.yml` hebdo, informatif dans `check_quality_gate.py`) : `uv audit --locked --preview-features audit-command,json-output --output-format json` (`exclude-newer = "3 days"`, `UV_MALWARE_CHECK=1` en CI), `cargo audit --json` (`RUSTSEC_IGNORES`), `npm audit --package-lock-only --json` (seuil `high`/`critical`).
 - Aucune faille sans correctif publié ne bloque ; **gel strict `torch==2.7.1`** ignoré via `PAQUETS_FIGES_NON_BLOQUANTS` (l'audit `[tool.uv.audit]` reste pour les autres exceptions).
