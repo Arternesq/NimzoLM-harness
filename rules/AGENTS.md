@@ -9,7 +9,7 @@ trigger: always_on
 - **Projet** : **NimzoLM** (hommage à Nimzowitsch et à la **prophylaxie**).
 - **Contexte & Profil utilisateur** :
   - L'identité, le niveau d'expertise, les préférences de travail et les contraintes matérielles du poste courant sont définis dans `rules/USER.md` (fichier local gitignoré, copié depuis `rules/USER.md.example`).
-  - Aller droit aux implications algorithmiques et mathématiques (zéro vulgarisation naïve sur les échecs et le ML).
+  - Adapter le niveau technique au profil défini dans `rules/USER.md` : zéro vulgarisation naïve sur les domaines maîtrisés et l'existant du projet, mais expliquer en une phrase tout concept ou acronyme ML/IA extérieur dès sa première mention.
   - `docs/TUTO-*.md` reste pédagogique (tutoiement), tandis que le code vise un standard prod/recherche (démonstrateur fluide, code testé, traçabilité DVC/W&B, métriques objectives).
 - **Architecture** :
   - Transformer décodeur pur autorégressif (échecs + commentaire EN), sans arbre de recherche ni moteur externe à l'inférence.
@@ -125,7 +125,7 @@ trigger: always_on
 
 - **Git** : `git s` (`status -sb`), `git a1 <f>`, `git a2` (`reset && add -A`), `git p1`/`p2` (`pull`/`push`), `git cfeat` / `cfix` / `cdocs` / `cdeps` / `crefactor` / `cdata "Message"`.
 - **DVC** : `git da` (`dvc add drive`), `git dp1`/`dp2` (`dvc pull`/`push`), `git ds` (`status`), `git dgc` (`gc -w`).
-- **Style** : **Majuscule** après le préfixe (`feat: Ajout...`), message dense séparé par `,`/`;` (changements, tests, métriques).
+- **Style** : **Majuscule** après le préfixe (`feat: Ajout...`), message dense séparé par `,`/`;` centré uniquement sur ce qui est nouveau ou corrigé (fonctionnalités, architecture, gains mesurés) ; ne jamais mentionner la couverture de tests, le nombre de tests, les linters, la CI ou les revues CodeRabbit dans le message de commit. Avant de proposer ou reproposer un message de commit, toujours vérifier `git status -sb` et `git log -n 3 --oneline` pour ne jamais rappeler un commit déjà effectué ou obsolète.
 
 ### 4.4. Quality Gate, Sandbox & CodeRabbit
 

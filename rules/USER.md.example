@@ -10,7 +10,7 @@ trigger: always_on
 ## 1. Identité & Contexte
 
 - **Utilisateur principal** : `<Prénom Nom>` (`<pseudo>`), `<rôle / formation / domaine>`.
-- **Niveau d'expertise** : `<ex. maîtrise avancée en échecs et ML — adapter le niveau technique sans vulgarisation naïve>`.
+- **Niveau d'expertise** : `<ex. maîtrise avancée du domaine métier et de l'existant du projet ; préciser quels concepts ML/IA nouveaux doivent être expliqués à la première mention>`.
 - **Collaborateurs** : `<noms ou rôles éventuels>`.
 - **Objectifs / valorisation** : `<ex. soutenance, publication, démonstrateur>`.
 

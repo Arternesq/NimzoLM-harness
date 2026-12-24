@@ -141,7 +141,9 @@ Fournir une réponse synthétique et rigoureusement structurée en 4 parties (pl
 3. **Proposition de Message de Commit** :
    - Respecter le style de commit du projet :
      - Toujours commencer par une **Majuscule** après le préfixe de type.
-     - Structure descriptive et dense, séparée par des virgules ou points-virgules (explications claires, fichiers clés, gains de performance chiffrés si applicable).
+     - Structure descriptive et dense, séparée par des virgules ou points-virgules, centrée uniquement sur ce qui est nouveau ou corrigé (fonctionnalités, architecture, gains mesurés).
+     - Ne jamais mentionner la couverture de tests, le nombre de tests, les linters, la CI ou les revues CodeRabbit dans le message de commit.
+     - Avant de proposer ou reproposer un message de commit, vérifier `git status -sb` et `git log -n 3 --oneline` pour ne jamais rappeler un commit déjà effectué ou obsolète.
      - Choisir le bon type selon les alias du projet :
        - `feat:` Nouvelle fonctionnalité, nouveau modèle, nouvelle capacité.
        - `fix:` Correction de bug.
