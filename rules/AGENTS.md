@@ -13,7 +13,7 @@ trigger: always_on
   - `docs/TUTO-*.md` reste pédagogique (tutoiement), tandis que le code vise un standard prod/recherche (démonstrateur fluide, code testé, traçabilité DVC/W&B, métriques objectives).
 - **Architecture** :
   - Transformer décodeur pur autorégressif (échecs + commentaire EN), sans arbre de recherche ni moteur externe à l'inférence.
-  - **RoPE** (Torchtune), **SwiGLU**, **RMSNorm**, **KV Cache** adaptatif, `torch.compile(modele.forward, dynamic=True)`, perte masquée (`compute_loss_mask`) sur cibles uniquement.
+  - **RoPE** (natif PyTorch), **SwiGLU**, **RMSNorm**, **KV Cache** adaptatif, `torch.compile(modele.forward, dynamic=True)`, perte masquée (`compute_loss_mask`) sur cibles uniquement.
   - Tailles : `14.5M`, `55M`, `105M` (référence par défaut), `228M`, avec séparation `ARCHITECTURE` / `COMPUTE` (modèles plus larges et moins profonds).
 - **Pipeline en 4 stages** :
   1. `chess` : `<game><welo>...<belo>...<result>...` + coups `<m>coup_san,coup_uci<n>menace_san,menace_uci` (ou `<n>none`) via Null Move Stockfish (depth 4–7 selon Elo moyen).
@@ -134,9 +134,10 @@ uv run --no-sync python .agents/skills/verification-commit/scripts/check_quality
 
 - **Dépôt `.agents/` (`NimzoLM-harness`)** : Gitignoré dans NimzoLM et versionné dans son propre dépôt Git (`cd .agents` pour commiter/pousser, attention : pas d'alias Git). Passer les vérifications applicables (`ruff check`, `ruff format --check`, `ty check <fichiers>` avec chemins explicites car `.agents/` est gitignoré, `markdownlint-cli2`) sur toute modification interne pour éviter tout faux positif dans l'IDE.
 - **Tests sous Antigravity (Sandbox Windows)** : Toujours passer `--no-sync` (`uv run --no-sync pytest ...`) en sandbox pour éviter la résolution PyPI sur `setuptools`, et isoler les tests HTTP : `uv run --no-sync pytest --ignore=src/tests/test_server.py`. Lancer uniquement `src/tests/test_server.py` hors sandbox (`BypassSandbox: true` requis car `TestClient` -> `ProactorEventLoop` -> `socket.socketpair()` sur `127.0.0.1`, bloqué avec `WinError 10013` / timeout 40 s).
+- **DVC sous Antigravity (Sandbox Windows)** : Toute commande `dvc` (`dvc status`, `dvc add`, `dvc push`, `dvc gc`) requiert `BypassSandbox: true` (DVC ouvre sa base SQLite d'état dans `%LOCALAPPDATA%\iterative\dvc\Cache\`, bloquée avec `sqlite3.OperationalError: unable to open database file`, en plus de l'accès réseau Google Drive pour `push`/`status -c`). Ne pas rediriger `DVC_SITE_CACHE_DIR`.
 - **CodeRabbit (`.coderabbit.yaml`, profil `chill`, `fr-FR`, gitignoré)** : Hors hooks/CI ; proposé uniquement si diff Git total > **300 lignes** (ou sur demande) via `code-reviewer` (`coderabbit review --agent`) ou `/coderabbit:review`. Requiert `BypassSandbox: true` sous Windows ; vérifier l'absence de secrets/données avant `--include-untracked`.
 
 ### 4.5. Audit Sécurité (`uv run task audit`)
 
 - Centralisé dans `src/nimzolm/utils/audit_dependances.py` (local, `.github/workflows/security-audit.yml` hebdo, informatif dans `check_quality_gate.py`) : `uv audit --locked --preview-features audit-command,json-output --output-format json` (`exclude-newer = "3 days"`, `UV_MALWARE_CHECK=1` en CI), `cargo audit --json` (`RUSTSEC_IGNORES`), `npm audit --package-lock-only --json` (seuil `high`/`critical`).
-- Aucune faille sans correctif publié ne bloque ; **gel strict `torch==2.7.1`** ignoré via `PAQUETS_FIGES_NON_BLOQUANTS` (l'audit `[tool.uv.audit]` reste pour les autres exceptions).
+- Aucune faille sans correctif publié ne bloque ; les exceptions ciblées sont gérées dans `[tool.uv.audit]` (Python) et `RUSTSEC_IGNORES` (Rust).
