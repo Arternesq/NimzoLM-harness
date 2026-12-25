@@ -46,7 +46,9 @@ Lancer les commandes d'inspection non destructives :
 ```powershell
 git status -sb
 git diff --stat
-uv run --no-sync dvc status
+uv run --no-sync dvc status drive/models.dvc drive/results.dvc
+# Uniquement si un dataset a été modifié (évite le hachage complet de ~190 Go) :
+# uv run --no-sync dvc status drive/data.dvc
 ```
 
 Vérifier :

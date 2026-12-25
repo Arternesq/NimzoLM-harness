@@ -114,15 +114,17 @@ trigger: always_on
 - **Zéro secret Git** : Jamais de clés API / OAuth (`GOCSPX-...`, `ntn_...`, `wandb_...`, `hf_...`) dans le code ou la doc (placeholders).
 - Licence dépôt : `GPL-3.0-or-later` (`python-chess`, `Stockfish`). Privilégier des dépendances permissives (MIT, Apache 2.0, BSD) pour garder l'inférence locale/WebGPU détachable de la GPL ; pour toute génération de données synthétiques réutilisables en commercial, utiliser des modèles open-weights MIT/Apache 2.0 (éviter la distillation d'APIs propriétaires).
 
-### 4.2. DVC (`drive/` ~140 Go)
+### 4.2. DVC (`drive/` ~225 Go, 3 pointeurs)
 
-- Google Drive (`storage`), hardlinks NTFS (`cache.type = hardlink,symlink,copy`), jonction Windows (`New-Item -ItemType Junction -Path "drive" -Target "<CHEMIN_LOCAL_DRIVE>\NimzoLM"`).
-- Ne jamais versionner `desktop.ini` / `Thumbs.db`. Sur coupure, pousser avec `uv run dvc push -j 1`.
+- Google Drive (`storage`), 3 pointeurs indépendants (`drive/data.dvc`, `drive/models.dvc`, `drive/results.dvc`), dossier NTFS local sur `C:` avec hardlinks natifs (`cache.type = hardlink,symlink,copy`).
+- Exclusions `.dvcignore` : `*.idx_*.npz`, `**/temporaire/`, `**/temporaire_synthetique/` et `Chess_diagram_to_FEN/` (garder `*.fingerprint` suivis).
+- Détachement automatique des hardlinks DVC (`detacher_hardlink_si_necessaire` dans `utils/terminal.py`) avant tout append (`log.txt`, `result.txt`, `benchmark_elo.txt`).
+- Ne jamais versionner `desktop.ini` / `Thumbs.db`. Push en mode auto par défaut (sans `-j`) ; sur coupure ou rate limit, relancer avec `uv run dvc push -j 1 <cible.dvc>`.
 
 ### 4.3. Alias Git / DVC (`.gitconfig`) & Commits
 
 - **Git** : `git s` (`status -sb`), `git a1 <f>`, `git a2` (`reset && add -A`), `git p1`/`p2` (`pull`/`push`), `git cfeat` / `cfix` / `cdocs` / `cdeps` / `crefactor` / `cdata "Message"`.
-- **DVC** : `git da` (`dvc add drive`), `git dp1`/`dp2` (`dvc pull`/`push`), `git ds` (`status`), `git dgc` (`gc -w`).
+- **DVC** : `git dad` / `dam` / `dar` / `da` (`dvc add`), `git dp1` / `dp1d` / `dp1m` / `dp1r` (`dvc pull`), `git dp2` / `dp2d` / `dp2m` / `dp2r` (`dvc push`), `git ds` / `dsq` / `dsm` / `dsr` (`dvc status`), `git dgc` (`gc -w`).
 - **Style** : **Majuscule** après le préfixe (`feat: Ajout...`), message dense séparé par `,`/`;` centré uniquement sur ce qui est nouveau ou corrigé (fonctionnalités, architecture, gains mesurés) ; ne jamais mentionner la couverture de tests, le nombre de tests, les linters, la CI ou les revues CodeRabbit dans le message de commit. Avant de proposer ou reproposer un message de commit, toujours vérifier `git status -sb` et `git log -n 3 --oneline` pour ne jamais rappeler un commit déjà effectué ou obsolète.
 
 ### 4.4. Quality Gate, Sandbox & CodeRabbit
