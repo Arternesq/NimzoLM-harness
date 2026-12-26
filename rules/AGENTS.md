@@ -124,7 +124,7 @@ trigger: always_on
 ### 4.3. Alias Git / DVC (`.gitconfig`) & Commits
 
 - **Git** : `git s` (`status -sb`), `git a1 <f>`, `git a2` (`reset && add -A`), `git p1`/`p2` (`pull`/`push`), `git cfeat` / `cfix` / `cdocs` / `cdeps` / `crefactor` / `cdata "Message"`.
-- **DVC** : `git dad` / `dam` / `dar` / `da` (`dvc add`), `git dp1` / `dp1d` / `dp1m` / `dp1r` (`dvc pull`), `git dp2` / `dp2d` / `dp2m` / `dp2r` (`dvc push`), `git ds` / `dsq` / `dsm` / `dsr` (`dvc status`), `git dgc` (`gc -w`).
+- **DVC** : `git da` / `dad` / `dam` / `dar` (`dvc add`), `git dp1` / `dp1d` / `dp1m` / `dp1r` (`dvc pull`), `git dp2` / `dp2d` / `dp2m` / `dp2r` (`dvc push`), `git ds` / `dsd` / `dsm` / `dsr` (`dvc status`), `git dgc` (`gc -w`).
 - **Style** : **Majuscule** après le préfixe (`feat: Ajout...`), message dense séparé par `,`/`;` centré uniquement sur ce qui est nouveau ou corrigé (fonctionnalités, architecture, gains mesurés) ; ne jamais mentionner la couverture de tests, le nombre de tests, les linters, la CI ou les revues CodeRabbit dans le message de commit. Avant de proposer ou reproposer un message de commit, toujours vérifier `git status -sb` et `git log -n 3 --oneline` pour ne jamais rappeler un commit déjà effectué ou obsolète.
 
 ### 4.4. Quality Gate, Sandbox & CodeRabbit
